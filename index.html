@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agrovia — Platform User Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green-darkest: #1b4332;
+    --green-dark: #2d6a4f;
+    --green-mid: #40916c;
+    --green-light: #74c69d;
+    --green-pale: #d8f3dc;
+    --green-bg: #f0faf4;
+    --orange: #f4a261;
+    --text-dark: #1a2e1f;
+    --text-mid: #4a6555;
+    --text-light: #7a9e85;
+    --border: #e8ede9;
+    --bg-page: #f8faf8;
+    --white: #fff;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg-page);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #f0f5f1; }
+  ::-webkit-scrollbar-thumb { background: var(--green-light); border-radius: 10px; }
+
+  /* NAV */
+  #top-nav {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--green-darkest);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+  }
+  .nav-inner {
+    max-width: 900px; margin: 0 auto;
+    padding: 0 20px;
+    display: flex; align-items: center; gap: 8px;
+    overflow-x: auto; height: 56px;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800; font-size: 18px;
+    color: #fff; margin-right: 12px; flex-shrink: 0;
+  }
+  .nav-logo span { color: var(--green-light); }
+  .nav-btn {
+    background: transparent;
+    border: 1.5px solid transparent;
+    color: rgba(255,255,255,0.6);
+    border-radius: 20px; padding: 6px 14px;
+    cursor: pointer; font-size: 13px; font-weight: 400;
+    white-space: nowrap; transition: all 0.2s;
+    flex-shrink: 0; font-family: inherit;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.15) !important; }
+  .nav-btn.active {
+    background: rgba(255,255,255,0.18);
+    border-color: rgba(255,255,255,0.35);
+    color: #fff; font-weight: 700;
+  }
+
+  /* LAYOUT */
+  #content { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  .page { display: none; }
+  .page.visible { display: block; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 55%, #40916c 100%);
+    border-radius: 24px; padding: 52px 40px;
+    color: #fff; margin-bottom: 32px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content:''; position: absolute; right: -40px; top: -40px;
+    width: 220px; height: 220px; border-radius: 50%;
+    background: rgba(116,198,157,0.12);
+  }
+  .hero::after {
+    content:''; position: absolute; right: 40px; bottom: -60px;
+    width: 160px; height: 160px; border-radius: 50%;
+    background: rgba(244,162,97,0.1);
+  }
+  .hero-inner { position: relative; }
+  .hero-eyebrow {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--green-light); margin-bottom: 14px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem,6vw,3rem);
+    font-weight: 800; line-height: 1.15; margin-bottom: 16px;
+  }
+  .hero-title span { color: var(--green-light); }
+  .hero-sub {
+    font-size: 16px; opacity: 0.85; line-height: 1.7;
+    max-width: 480px; margin-bottom: 28px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--orange); color: var(--green-darkest);
+    font-weight: 700; font-size: 14px; padding: 12px 24px;
+    border-radius: 30px; text-decoration: none;
+    box-shadow: 0 6px 24px rgba(244,162,97,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(244,162,97,0.5); }
+
+  /* JOURNEY STRIP */
+  .journey-strip {
+    background: #fff; border-radius: 20px;
+    padding: 24px 28px; margin-bottom: 32px;
+    border: 1.5px solid var(--border);
+  }
+  .section-eyebrow {
+    font-size: 12px; font-weight: 700;
+    color: var(--green-mid); text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 16px;
+  }
+  .journey-steps {
+    display: flex; align-items: center;
+    overflow-x: auto; padding-bottom: 4px; gap: 0;
+    scrollbar-width: none;
+  }
+  .journey-steps::-webkit-scrollbar { display: none; }
+  .journey-item {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 6px; padding: 0 12px; flex-shrink: 0;
+  }
+  .journey-dot {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: #f0f5f1; border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; transition: all 0.4s;
+  }
+  .journey-dot.active {
+    background: var(--green-darkest);
+    border-color: var(--green-mid);
+    box-shadow: 0 4px 16px rgba(45,106,79,0.3);
+  }
+  .journey-label {
+    font-size: 11px; font-weight: 400; color: #a0b8a8;
+    text-align: center; transition: all 0.4s; white-space: nowrap;
+  }
+  .journey-label.active { font-weight: 700; color: var(--green-darkest); }
+  .journey-connector { width: 20px; height: 2px; background: var(--border); flex-shrink: 0; }
+
+  /* ROLE PICKER */
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+  }
+  .role-card {
+    background: #fff; border: 1.5px solid var(--border);
+    border-radius: 18px; padding: 24px 20px; cursor: pointer;
+    transition: all 0.25s;
+  }
+  .role-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(45,106,79,0.18);
+    border-color: var(--green-mid);
+  }
+  .role-emoji { font-size: 36px; margin-bottom: 14px; }
+  .role-title { font-weight: 800; font-size: 16px; color: var(--text-dark); margin-bottom: 4px; }
+  .role-badge {
+    font-size: 12px; font-weight: 600; border-radius: 8px;
+    padding: 3px 8px; display: inline-block; margin-bottom: 10px;
+  }
+  .role-desc { font-size: 13px; color: var(--text-light); line-height: 1.55; }
+  .role-link { margin-top: 16px; font-size: 13px; font-weight: 700; }
+
+  /* ROLE GUIDE */
+  .role-banner {
+    border-radius: 20px; padding: 28px;
+    margin-bottom: 28px; color: #fff;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .role-banner-emoji { font-size: 48px; flex-shrink: 0; }
+  .role-banner-title { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  .role-banner-desc { font-size: 14px; opacity: 0.85; line-height: 1.6; }
+  .login-info {
+    background: #f0fdf4; border: 1.5px solid #c3e6cb;
+    border-radius: 14px; padding: 14px 18px;
+    margin-bottom: 20px; font-size: 14px; color: var(--green-darkest);
+  }
+  .passkey-box {
+    background: var(--green-darkest); border-radius: 16px;
+    padding: 20px 24px; display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    margin-bottom: 28px;
+  }
+  .passkey-label {
+    font-size: 11px; color: var(--green-light);
+    font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 4px;
+  }
+  .passkey-code {
+    font-size: 28px; font-weight: 800; color: var(--orange);
+    letter-spacing: 6px; font-family: monospace;
+  }
+  .copy-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    color: #fff; border-radius: 10px; padding: 10px 20px;
+    cursor: pointer; font-size: 13px; font-weight: 600;
+    transition: all 0.2s; font-family: inherit;
+  }
+  .copy-btn:hover { background: rgba(255,255,255,0.2); }
+  .copy-btn.copied { background: #40916c; }
+
+  /* SECTION TAG */
+  .section-tag {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: 20px; font-weight: 800;
+    color: var(--text-dark); margin-bottom: 18px;
+  }
+  .steps-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+
+  /* STEP CARD */
+  .step-card {
+    background: #fff; border: 1.5px solid var(--border);
+    border-radius: 16px; cursor: pointer;
+    transition: all 0.25s; overflow: hidden;
+  }
+  .step-card.open { box-shadow: 0 8px 32px rgba(45,106,79,0.13); }
+  .step-header {
+    display: flex; align-items: center; gap: 16px; padding: 18px 20px;
+  }
+  .step-icon-wrap {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: #f3f7f4;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0; transition: all 0.25s;
+  }
+  .step-icon-wrap.open { background: var(--role-color, #2d6a4f); }
+  .step-num { color: #fff; font-weight: 800; font-size: 14px; }
+  .step-title-wrap { flex: 1; }
+  .step-title { font-weight: 700; font-size: 15px; color: var(--text-dark); margin-bottom: 2px; }
+  .step-short { font-size: 13px; color: var(--text-light); }
+  .step-chevron {
+    color: #bbb; font-size: 11px; flex-shrink: 0;
+    transition: transform 0.25s; line-height: 1;
+  }
+  .step-chevron.open { transform: rotate(180deg); }
+  .step-body {
+    padding: 0 20px 20px;
+    border-top: 1px solid #f0f5f1;
+    display: none;
+  }
+  .step-body.open { display: block; }
+  .step-detail { font-size: 14px; color: var(--text-mid); line-height: 1.7; margin-top: 12px; }
+  .step-list { padding-left: 20px; margin-top: 12px; }
+  .step-list li { font-size: 14px; color: var(--text-mid); line-height: 1.8; }
+  .grade-table { margin-top: 14px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+  .grade-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; border-bottom: 1px solid #f0f5f1;
+    background: #fff;
+  }
+  .grade-circle {
+    width: 30px; height: 30px; border-radius: 50%;
+    font-weight: 800; font-size: 13px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .grade-label { flex: 1; font-size: 14px; font-weight: 600; }
+  .grade-payout { font-size: 13px; color: var(--text-light); }
+  .step-tip {
+    margin-top: 12px; background: #f0faf4;
+    border-left: 3px solid var(--role-color, #2d6a4f);
+    border-radius: 0 10px 10px 0;
+    padding: 10px 14px; font-size: 13px; color: #2d5a3d; line-height: 1.6;
+  }
+  .logout-reminder {
+    background: #fff8ee; border: 1.5px solid #f4c77f;
+    border-radius: 14px; padding: 14px 18px;
+    font-size: 14px; color: #7a4a10;
+    display: flex; gap: 10px; margin-top: 8px;
+  }
+
+  /* QR TRACE */
+  .qr-header { text-align: center; margin-bottom: 36px; }
+  .qr-header .eyebrow {
+    font-size: 13px; font-weight: 700; color: var(--green-mid);
+    text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px;
+  }
+  .qr-header h2 { font-size: 26px; font-weight: 800; color: var(--text-dark); margin-bottom: 10px; }
+  .qr-header p { font-size: 15px; color: var(--text-light); max-width: 480px; margin: 0 auto; line-height: 1.6; }
+  .qr-timeline { position: relative; }
+  .qr-line {
+    position: absolute; left: 27px; top: 28px; bottom: 28px;
+    width: 2px;
+    background: linear-gradient(to bottom, #40916c, #d8f3dc);
+    z-index: 0;
+  }
+  .qr-step {
+    display: flex; gap: 20px; margin-bottom: 24px;
+    position: relative; z-index: 1;
+  }
+  .qr-icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #fff; border: 2px solid var(--green-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(45,106,79,0.15);
+  }
+  .qr-text { padding-top: 10px; }
+  .qr-step-title { font-weight: 700; font-size: 15px; color: var(--text-dark); margin-bottom: 3px; }
+  .qr-step-desc { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+  .qr-note {
+    background: var(--green-pale); border-radius: 14px;
+    padding: 16px 20px; font-size: 14px; color: var(--green-darkest); margin-top: 8px;
+  }
+
+  /* TIPS */
+  .tips-header { text-align: center; margin-bottom: 32px; }
+  .tips-header h2 { font-size: 26px; font-weight: 800; color: var(--text-dark); }
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 16px; }
+  .tip-card { background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 22px 20px; }
+  .tip-emoji { font-size: 28px; margin-bottom: 12px; }
+  .tip-title { font-weight: 700; font-size: 15px; color: var(--text-dark); margin-bottom: 6px; }
+  .tip-badge {
+    font-size: 10px; background: #fff3cd; color: #8a5c00;
+    border-radius: 6px; padding: 2px 7px; margin-left: 8px;
+    font-weight: 700; letter-spacing: 0.05em;
+  }
+  .tip-text { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    background: var(--green-darkest);
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    padding: 28px 20px; font-size: 13px; line-height: 1.8;
+  }
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--green-light); font-size: 16px; margin-bottom: 4px;
+  }
+
+  /* HELPERS */
+  .heading-sub { font-size: 14px; color: var(--text-light); margin-bottom: 24px; }
+  .page-heading { font-size: 22px; font-weight: 800; color: var(--text-dark); margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="top-nav">
+  <div class="nav-inner">
+    <div class="nav-logo">🌿 <span>Agrovia</span></div>
+    <button class="nav-btn active" data-tab="home">Home</button>
+    <button class="nav-btn" data-tab="farmer">🌾 Farmer</button>
+    <button class="nav-btn" data-tab="ops">🏭 Operations</button>
+    <button class="nav-btn" data-tab="retailer">🏪 Retailer</button>
+    <button class="nav-btn" data-tab="consumer">🛒 Consumer</button>
+    <button class="nav-btn" data-tab="qr">🔍 QR Trace</button>
+    <button class="nav-btn" data-tab="tips">✨ Tips</button>
+  </div>
+</nav>
+
+<!-- CONTENT -->
+<div id="content">
+
+  <!-- HOME PAGE -->
+  <div id="page-home" class="page visible">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="hero-eyebrow">📖 Platform User Guide</div>
+        <h1 class="hero-title">Farm to Table,<br><span>Fully Transparent.</span></h1>
+        <p class="hero-sub">Agrovia connects farmers, warehouses, retailers, and consumers in one trusted supply chain — with full QR traceability at every step.</p>
+        <a href="https://agroviaa.vercel.app" target="_blank" rel="noreferrer" class="hero-cta">Open Live Platform ↗</a>
+      </div>
+    </div>
+
+    <!-- Journey strip -->
+    <div class="journey-strip">
+      <div class="section-eyebrow">The Supply Chain Flow</div>
+      <div class="journey-steps" id="journey-steps">
+        <div class="journey-item">
+          <div class="journey-dot active" id="jdot-0">🌾</div>
+          <div class="journey-label active" id="jlabel-0">Farmer Delivers</div>
+        </div>
+        <div class="journey-connector"></div>
+        <div class="journey-item">
+          <div class="journey-dot" id="jdot-1">📋</div>
+          <div class="journey-label" id="jlabel-1">Admin Registers</div>
+        </div>
+        <div class="journey-connector"></div>
+        <div class="journey-item">
+          <div class="journey-dot" id="jdot-2">🔬</div>
+          <div class="journey-label" id="jlabel-2">Quality Graded</div>
+        </div>
+        <div class="journey-connector"></div>
+        <div class="journey-item">
+          <div class="journey-dot" id="jdot-3">🏷️</div>
+          <div class="journey-label" id="jlabel-3">QR Generated</div>
+        </div>
+        <div class="journey-connector"></div>
+        <div class="journey-item">
+          <div class="journey-dot" id="jdot-4">🏪</div>
+          <div class="journey-label" id="jlabel-4">Kiosk Receives</div>
+        </div>
+        <div class="journey-connector"></div>
+        <div class="journey-item">
+          <div class="journey-dot" id="jdot-5">📱</div>
+          <div class="journey-label" id="jlabel-5">Consumer Scans</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Role picker -->
+    <div>
+      <div class="page-heading">Who Are You on Agrovia?</div>
+      <div class="heading-sub">Select your role to jump to your step-by-step guide.</div>
+      <div class="roles-grid">
+        <div class="role-card" data-goto="farmer">
+          <div class="role-emoji">🌾</div>
+          <div class="role-title">Farmer</div>
+          <div class="role-badge" style="color:#2d6a4f;background:#d8f3dc">No login needed</div>
+          <div class="role-desc">Deliver your produce. The admin handles everything digitally on your behalf.</div>
+          <div class="role-link" style="color:#2d6a4f">View guide →</div>
+        </div>
+        <div class="role-card" data-goto="ops">
+          <div class="role-emoji">🏭</div>
+          <div class="role-title">Operations</div>
+          <div class="role-badge" style="color:#1b4332;background:#b7e4c7">Warehouse Admin</div>
+          <div class="role-desc">Register harvests, grade quality, manage inventory, and fulfill orders.</div>
+          <div class="role-link" style="color:#1b4332">View guide →</div>
+        </div>
+        <div class="role-card" data-goto="retailer">
+          <div class="role-emoji">🏪</div>
+          <div class="role-title">Retailer</div>
+          <div class="role-badge" style="color:#386641;background:#cfe1b9">Kiosk Staff</div>
+          <div class="role-desc">Receive stock, sell to consumers, and manage restocking through the POS.</div>
+          <div class="role-link" style="color:#386641">View guide →</div>
+        </div>
+        <div class="role-card" data-goto="consumer">
+          <div class="role-emoji">🛒</div>
+          <div class="role-title">Consumer</div>
+          <div class="role-badge" style="color:#52796f;background:#cad2c5">No login needed</div>
+          <div class="role-desc">Scan QR codes to verify freshness, trace origins, and join membership.</div>
+          <div class="role-link" style="color:#52796f">View guide →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FARMER PAGE -->
+  <div id="page-farmer" class="page">
+    <div class="role-banner" style="background:linear-gradient(135deg,#2d6a4f,#2d6a4fcc)">
+      <div class="role-banner-emoji">🌾</div>
+      <div>
+        <div class="role-banner-title">Role — Farmer</div>
+        <div class="role-banner-desc">Deliver your produce. The admin handles everything digitally on your behalf.</div>
+      </div>
+    </div>
+    <div class="section-title">Your Journey as a Farmer</div>
+    <div class="steps-list" data-color="#2d6a4f">
+      <div class="step-card" data-color="#2d6a4f">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">📝</span><span class="step-num" style="display:none">1</span></div>
+          <div class="step-title-wrap">
+            <div class="step-title">Register Once</div>
+            <div class="step-short">First-time setup with the warehouse admin.</div>
+          </div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body">
+          <p class="step-detail">Provide your name, farm location, and bank details to the warehouse admin. They register you in the system. You'll appear in the 'Select registered farmer' dropdown for all future transactions — this only happens once.</p>
+          <div class="step-tip" style="border-left-color:#2d6a4f">💡 After registration, you're permanently in the system. No repeat paperwork ever.</div>
+        </div>
+      </div>
+      <div class="step-card" data-color="#2d6a4f">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">🚚</span><span class="step-num" style="display:none">2</span></div>
+          <div class="step-title-wrap">
+            <div class="step-title">Deliver Your Produce</div>
+            <div class="step-short">Bring crates to Mumbai, Pune, or Satara.</div>
+          </div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body">
+          <p class="step-detail">Bring your harvested produce in crates to your nearest Agrovia warehouse. The admin takes over all digital intake — no app, no forms, no hassle on your end.</p>
+        </div>
+      </div>
+      <div class="step-card" data-color="#2d6a4f">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">🔬</span><span class="step-num" style="display:none">3</span></div>
+          <div class="step-title-wrap">
+            <div class="step-title">Quality Grading Happens</div>
+            <div class="step-short">Your produce is inspected and graded A, B, or C.</div>
+          </div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body">
+          <p class="step-detail">The admin physically inspects your produce and assigns a grade. Higher grade = higher payout per kg. The pricing is fully transparent on the platform.</p>
+          <div class="grade-table">
+            <div class="grade-row">
+              <div class="grade-circle" style="background:#d8f3dc;color:#1b4332">A</div>
+              <div class="grade-label" style="color:#3a5a42">Premium Quality</div>
+              <div class="grade-payout">Highest Rate</div>
+            </div>
+            <div class="grade-row">
+              <div class="grade-circle" style="background:#fff3cd;color:#5c4a00">B</div>
+              <div class="grade-label" style="color:#3a5a42">Standard Market</div>
+              <div class="grade-payout">Standard Rate</div>
+            </div>
+            <div class="grade-row">
+              <div class="grade-circle" style="background:#fde8e8;color:#7b2c2c">C</div>
+              <div class="grade-label" style="color:#3a5a42">Below Standard</div>
+              <div class="grade-payout">Lower Rate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="step-card" data-color="#2d6a4f">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">💳</span><span class="step-num" style="display:none">4</span></div>
+          <div class="step-title-wrap">
+            <div class="step-title">Receive Direct Payment</div>
+            <div class="step-short">Paid directly to your bank — no middlemen.</div>
+          </div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body">
+          <p class="step-detail">Once grading is confirmed, your payout is processed directly to your registered bank account. No deductions, no delays, no intermediaries.</p>
+          <div class="step-tip" style="border-left-color:#2d6a4f">💡 Always remind warehouse staff to log out of shared devices after registering your delivery to protect your payment data.</div>
+        </div>
+      </div>
+    </div>
+    <div class="logout-reminder"><span>🔒</span><span>Always <strong>log out</strong> when done — click the avatar icon (top-right) → Logout. This protects sensitive data on shared devices.</span></div>
+  </div>
+
+  <!-- OPS PAGE -->
+  <div id="page-ops" class="page">
+    <div class="role-banner" style="background:linear-gradient(135deg,#1b4332,#1b4332cc)">
+      <div class="role-banner-emoji">🏭</div>
+      <div>
+        <div class="role-banner-title">Role — Operations</div>
+        <div class="role-banner-desc">Register harvests, grade quality, manage inventory, and fulfill orders.</div>
+      </div>
+    </div>
+    <div class="login-info">🔑 Go to <strong>agroviaa.vercel.app</strong> → Select <em>Operations Management</em> → Enter the pass-key below.</div>
+    <div class="passkey-box">
+      <div>
+        <div class="passkey-label">Pass-Key to Login</div>
+        <div class="passkey-code" id="ops-code">PB2806</div>
+      </div>
+      <button class="copy-btn" onclick="copyCode('ops-code',this)">Copy</button>
+    </div>
+
+    <!-- Section A -->
+    <div class="section-tag" style="color:#1b4332">Section A</div>
+    <div class="section-title">Farmer Intake</div>
+    <div class="steps-list">
+      <div class="step-card" data-color="#1b4332">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">🖥️</span></div>
+          <div class="step-title-wrap"><div class="step-title">Open Farmer Intake</div><div class="step-short">Sidebar → Product Management → Farmer Intake tab.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body"><p class="step-detail">From the left sidebar, click Product Management, then select the Farmer Intake tab. This opens the New Harvest Registration form.</p></div>
+      </div>
+      <div class="step-card" data-color="#1b4332">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">📋</span></div>
+          <div class="step-title-wrap"><div class="step-title">Fill the Registration Form</div><div class="step-short">Enter crop, farmer, date, warehouse, quantity, storage.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body">
+          <ul class="step-list">
+            <li>Product — choose crop type (Cauliflower, Tomato, Lettuce…)</li>
+            <li>Farmer — select from dropdown, or tap + to register a new farmer</li>
+            <li>Harvest Date — actual date of harvest (required)</li>
+            <li>Target Warehouse — Mumbai, Pune, or Satara</li>
+            <li>Quantity (kg) — total weight delivered</li>
+            <li>Storage Method — Normal or Cold Storage</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step-card" data-color="#1b4332">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">✅</span></div>
+          <div class="step-title-wrap"><div class="step-title">Submit → Batch Created</div><div class="step-short">System generates a unique Batch ID and QR code instantly.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body">
+          <p class="step-detail">Click Submit / Register Harvest. A unique Batch ID (e.g. BTH-MMM8ANF9-L27E) and QR code are created. Batch status is set to Test Pending.</p>
+          <div class="step-tip" style="border-left-color:#1b4332">💡 Print and attach the QR code label to the physical crates immediately.</div>
+        </div>
+      </div>
+      <div class="step-card" data-color="#1b4332">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">➡️</span></div>
+          <div class="step-title-wrap"><div class="step-title">Proceed to Quality Testing</div><div class="step-short">Click 'Proceed to Quality Testing' on the confirmation screen.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body"><p class="step-detail">This takes you directly to the Quality Reports section with the new batch pre-loaded — no extra navigation needed.</p></div>
+      </div>
+    </div>
+
+    <!-- Section B -->
+    <div class="section-tag" style="color:#1b4332">Section B</div>
+    <div class="section-title">Quality Reports</div>
+    <div class="steps-list">
+      <div class="step-card" data-color="#1b4332">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">🔍</span></div>
+          <div class="step-title-wrap"><div class="step-title">Select a Batch to Test</div><div class="step-short">Sidebar → Quality Reports → pick a Test Pending batch.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body"><p class="step-detail">All batches with Test Pending status appear in the list. Search by Batch ID or farmer name.</p></div>
+      </div>
+      <div class="step-card" data-color="#1b4332">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">🏅</span></div>
+          <div class="step-title-wrap"><div class="step-title">Assign a Grade</div><div class="step-short">Physically inspect produce and grade A, B, or C.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body"><p class="step-detail">Grade A = Premium, B = Standard, C = Below Standard. The AI scan feature is available for demo — in live operations, physical test results determine the grade.</p></div>
+      </div>
+      <div class="step-card" data-color="#1b4332">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">💰</span></div>
+          <div class="step-title-wrap"><div class="step-title">Confirm Grade & Review Pricing</div><div class="step-short">Click Confirm Grade to see the full pricing breakdown.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body">
+          <ul class="step-list">
+            <li>Farmer Payout — Rs./kg paid directly to farmer</li>
+            <li>Warehouse Price — the retailer purchase price</li>
+            <li>Retailer Selling Price — customer price (incl. testing &amp; logistics)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section C -->
+    <div class="section-tag" style="color:#1b4332">Section C</div>
+    <div class="section-title">Warehouse Inventory</div>
+    <div class="steps-list">
+      <div class="step-card" data-color="#1b4332">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">📦</span></div>
+          <div class="step-title-wrap"><div class="step-title">Current Inventory Tab</div><div class="step-short">Live view of all stock across all warehouses.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body">
+          <p class="step-detail">Filter by Fresh / Consume Soon / Expired. Scan or type a Batch ID in the search bar to look up any crate — full tracking details appear on the right panel.</p>
+          <div class="step-tip" style="border-left-color:#1b4332">💡 Top bar shows: Total Batches · Fresh Stock · Low Shelf-Life · Total Crates.</div>
+        </div>
+      </div>
+      <div class="step-card" data-color="#1b4332">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">🚛</span></div>
+          <div class="step-title-wrap"><div class="step-title">Live Logistics Tab</div><div class="step-short">Track dispatched batches in real time.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body"><p class="step-detail">Monitor delivery status: in transit, delivered, or any exceptions.</p></div>
+      </div>
+      <div class="step-card" data-color="#1b4332">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">🗂️</span></div>
+          <div class="step-title-wrap"><div class="step-title">Crate Management Tab</div><div class="step-short">Track physical crates — at warehouse, with retailers, or pending return.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body"><p class="step-detail">Track all crates through their lifecycle — currently at the warehouse, dispatched to retailers, or pending return to the warehouse.</p></div>
+      </div>
+      <div class="step-card" data-color="#1b4332">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">📬</span></div>
+          <div class="step-title-wrap"><div class="step-title">Orders Tab — Fulfill Retailer Orders</div><div class="step-short">Review retailer restocking requests and confirm dispatch.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body">
+          <p class="step-detail">When a retailer places a request, it appears here. Select inventory batches to fulfill it and confirm dispatch — the retailer's kiosk updates automatically.</p>
+          <div class="step-tip" style="border-left-color:#1b4332">💡 Orders are location-tied: Pune kiosk orders are fulfilled from Pune Warehouse stock.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="logout-reminder"><span>🔒</span><span>Always <strong>log out</strong> when done — click the avatar icon (top-right) → Logout. This protects sensitive data on shared devices.</span></div>
+  </div>
+
+  <!-- RETAILER PAGE -->
+  <div id="page-retailer" class="page">
+    <div class="role-banner" style="background:linear-gradient(135deg,#386641,#386641cc)">
+      <div class="role-banner-emoji">🏪</div>
+      <div>
+        <div class="role-banner-title">Role — Retailer</div>
+        <div class="role-banner-desc">Receive stock, sell to consumers, and manage restocking through the POS.</div>
+      </div>
+    </div>
+    <div class="login-info">🔑 Go to <strong>agroviaa.vercel.app</strong> → Select <em>Retailer</em> → Enter the pass-key below.</div>
+    <div class="passkey-box">
+      <div>
+        <div class="passkey-label">Pass-Key to Login</div>
+        <div class="passkey-code" id="ret-code">PB2806</div>
+      </div>
+      <button class="copy-btn" onclick="copyCode('ret-code',this)">Copy</button>
+    </div>
+
+    <!-- Tab A -->
+    <div class="section-tag" style="color:#386641">Tab A</div>
+    <div class="section-title">Customer Billing (POS)</div>
+    <div class="steps-list">
+      <div class="step-card" data-color="#386641">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">🖥️</span></div>
+          <div class="step-title-wrap"><div class="step-title">Open the POS</div><div class="step-short">Portal header → Customer Billing (POS).</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body"><p class="step-detail">Two panels open: left for entering customer &amp; item details, right for the live running bill.</p></div>
+      </div>
+      <div class="step-card" data-color="#386641">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">📞</span></div>
+          <div class="step-title-wrap"><div class="step-title">Enter Customer Phone Number</div><div class="step-short">Type the phone number — members auto-load with discounts.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body">
+          <ul class="step-list">
+            <li>✅ Existing Member — name and ID appear with a PREMIUM badge. Discounts apply automatically.</li>
+            <li>🆕 New Customer — click Create Member ID to register them instantly.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step-card" data-color="#386641">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">🛒</span></div>
+          <div class="step-title-wrap"><div class="step-title">Add Items to Cart</div><div class="step-short">Scan QR or select a batch, enter quantity (kg), click + Add.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body"><p class="step-detail">Use the dropdown to select a produce batch or type the Batch ID directly. Out-of-stock items need restocking via Tab B first.</p></div>
+      </div>
+      <div class="step-card" data-color="#386641">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">🧾</span></div>
+          <div class="step-title-wrap"><div class="step-title">Checkout &amp; Give Bill</div><div class="step-short">Select payment method → Checkout → hand bill to customer.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body">
+          <p class="step-detail">A bill is generated with a unique code and QR. The customer uses this code in the Consumer portal to verify and trace their purchase.</p>
+          <div class="step-tip" style="border-left-color:#386641">💡 Ask customers to zoom in on the QR code for best scanning results.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab B -->
+    <div class="section-tag" style="color:#386641">Tab B</div>
+    <div class="section-title">Inventory Procurement</div>
+    <div class="steps-list">
+      <div class="step-card" data-color="#386641">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">📦</span></div>
+          <div class="step-title-wrap"><div class="step-title">Place a Warehouse Order</div><div class="step-short">Select warehouse, pick product batch, enter crate quantity.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body"><p class="step-detail">Under Place Warehouse Order, select your supply warehouse, pick the Product Batch from available stock, and enter the quantity in crates.</p></div>
+      </div>
+      <div class="step-card" data-color="#386641">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">💳</span></div>
+          <div class="step-title-wrap"><div class="step-title">Choose Payment &amp; Submit</div><div class="step-short">Pay Instantly or Pay Later → Submit Order.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body"><p class="step-detail">Select your payment arrangement, then Submit. The Operations team fulfills it from their dashboard — stock appears in your kiosk once dispatched.</p></div>
+      </div>
+      <div class="step-card" data-color="#386641">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">📋</span></div>
+          <div class="step-title-wrap"><div class="step-title">Track in Recent Orders</div><div class="step-short">Right panel shows all orders with status.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body"><p class="step-detail">Each order shows its Order ID, crate count, source batch, warehouse, and payment status. Orders update to Fulfilled once the warehouse dispatches.</p></div>
+      </div>
+    </div>
+
+    <div class="logout-reminder"><span>🔒</span><span>Always <strong>log out</strong> when done — click the avatar icon (top-right) → Logout. This protects sensitive data on shared devices.</span></div>
+  </div>
+
+  <!-- CONSUMER PAGE -->
+  <div id="page-consumer" class="page">
+    <div class="role-banner" style="background:linear-gradient(135deg,#52796f,#52796fcc)">
+      <div class="role-banner-emoji">🛒</div>
+      <div>
+        <div class="role-banner-title">Role — Consumer</div>
+        <div class="role-banner-desc">Scan QR codes to verify freshness, trace origins, and join membership.</div>
+      </div>
+    </div>
+    <div class="section-title">What You Can Do</div>
+    <div class="steps-list">
+      <div class="step-card" data-color="#52796f">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">🧾</span></div>
+          <div class="step-title-wrap"><div class="step-title">Verify Your Purchase</div><div class="step-short">Enter the bill code from your kiosk receipt.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body"><p class="step-detail">On the Customer tab, enter your unique bill code and click the search icon. Your purchase details and product quality info appear instantly. Find the 8-character code at the bottom of your receipt.</p></div>
+      </div>
+      <div class="step-card" data-color="#52796f">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">📷</span></div>
+          <div class="step-title-wrap"><div class="step-title">Scan the Bill QR</div><div class="step-short">Tap Scan QR Code and point camera at your receipt.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body"><p class="step-detail">Tap Scan QR Code (top-right of the Customer tab) and point your camera at the QR on your receipt. It auto-fills and verifies your purchase. Zoom in for best results.</p></div>
+      </div>
+      <div class="step-card" data-color="#52796f">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">🗺️</span></div>
+          <div class="step-title-wrap"><div class="step-title">Trace Your Produce</div><div class="step-short">Enter a Batch ID to see the full farm-to-kiosk journey.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body"><p class="step-detail">Click the Traceability tab and enter a Batch ID (e.g. BTH-MMM8ANF9-L27E) from your receipt or label. See: farmer origin, harvest date, quality grade, warehouse entry, and kiosk delivery.</p></div>
+      </div>
+      <div class="step-card" data-color="#52796f">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">🏅</span></div>
+          <div class="step-title-wrap"><div class="step-title">Join as a Member</div><div class="step-short">Register with your phone number for automatic discounts.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body"><p class="step-detail">Click Membership in the sidebar, select a plan, and register with your phone number. You'll get a unique Agrovia Member ID — just give your phone number at checkout for automatic discounts at any kiosk.</p></div>
+      </div>
+      <div class="step-card" data-color="#52796f">
+        <div class="step-header">
+          <div class="step-icon-wrap"><span class="step-emoji">💬</span></div>
+          <div class="step-title-wrap"><div class="step-title">Use the Support Chatbot</div><div class="step-short">Chat bubble (bottom-right) answers common questions instantly.</div></div>
+          <div class="step-chevron">▼</div>
+        </div>
+        <div class="step-body"><p class="step-detail">Click the chat bubble in the bottom-right corner for instant help with membership, traceability, kiosk locations, and billing. No waiting, no phone calls.</p></div>
+      </div>
+    </div>
+    <div class="logout-reminder"><span>🔒</span><span>Always <strong>log out</strong> when done — click the avatar icon (top-right) → Logout. This protects sensitive data on shared devices.</span></div>
+  </div>
+
+  <!-- QR TRACE PAGE -->
+  <div id="page-qr" class="page">
+    <div class="qr-header">
+      <div class="eyebrow">How it Works</div>
+      <h2>QR Traceability Lifecycle</h2>
+      <p>Every crate that enters Agrovia gets a unique QR-coded Batch ID. Here's the full journey.</p>
+    </div>
+    <div class="qr-timeline">
+      <div class="qr-line"></div>
+      <div class="qr-step"><div class="qr-icon">🌾</div><div class="qr-text"><div class="qr-step-title">1. Farmer Arrives</div><div class="qr-step-desc">Produce logged with farmer ID, crop type, quantity &amp; harvest date.</div></div></div>
+      <div class="qr-step"><div class="qr-icon">🔬</div><div class="qr-text"><div class="qr-step-title">2. Quality Test</div><div class="qr-step-desc">Standardised inspection run; results recorded in the digital audit trail.</div></div></div>
+      <div class="qr-step"><div class="qr-icon">🏷️</div><div class="qr-text"><div class="qr-step-title">3. QR Generated</div><div class="qr-step-desc">Unique Batch ID + QR code printed and applied to each approved crate.</div></div></div>
+      <div class="qr-step"><div class="qr-icon">📦</div><div class="qr-text"><div class="qr-step-title">4. Storage &amp; Dispatch</div><div class="qr-step-desc">Crate tracked through warehouse storage and outbound dispatch.</div></div></div>
+      <div class="qr-step"><div class="qr-icon">🏪</div><div class="qr-text"><div class="qr-step-title">5. Kiosk Receipt</div><div class="qr-step-desc">Retailer scans to confirm receipt; inventory updates automatically.</div></div></div>
+      <div class="qr-step"><div class="qr-icon">📱</div><div class="qr-text"><div class="qr-step-title">6. Consumer Scans</div><div class="qr-step-desc">Buyer scans QR to view full origin, quality grade &amp; farm story.</div></div></div>
+    </div>
+    <div class="qr-note">📱 <strong>No app needed.</strong> Any smartphone camera pointing at an Agrovia QR opens the trace page in-browser instantly.</div>
+  </div>
+
+  <!-- TIPS PAGE -->
+  <div id="page-tips" class="page">
+    <div class="tips-header">
+      <div class="section-eyebrow">Pro Tips</div>
+      <h2>Helpful for All Users</h2>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card"><div class="tip-emoji">🌐</div><div class="tip-title">Live Platform</div><div class="tip-text">Access at agroviaa.vercel.app — works on any modern browser, desktop or mobile.</div></div>
+      <div class="tip-card"><div class="tip-emoji">🔑</div><div class="tip-title">Pass-Key</div><div class="tip-text">Operations &amp; Retailer roles both use PB2806 as the demo pass-key.</div></div>
+      <div class="tip-card"><div class="tip-emoji">📊</div><div class="tip-title">Analytics</div><div class="tip-text">Operations staff can view real-time KPIs on the Streamlit-powered analytics tab.</div></div>
+      <div class="tip-card"><div class="tip-emoji">📱</div><div class="tip-title">QR Scanning</div><div class="tip-text">No special app needed — any smartphone camera works for scanning QR codes.</div></div>
+      <div class="tip-card"><div class="tip-emoji">💳</div><div class="tip-title">Google Pay <span class="tip-badge">Coming Soon</span></div><div class="tip-text">Instant secure farmer payments via Google Pay coming soon.</div></div>
+      <div class="tip-card"><div class="tip-emoji">🗺️</div><div class="tip-title">Kiosk Locator <span class="tip-badge">Coming Soon</span></div><div class="tip-text">A Maps integration for finding nearest kiosk is on the roadmap.</div></div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🌿 Agrovia</div>
+  Connecting Farmers · Warehouses · Retailers · Consumers<br>
+  Team Koestler · Sustainability &amp; Environment · Software (Supply Chain)
+</footer>
+
+<script>
+  // ── TAB NAVIGATION ──
+  const JOURNEY_COUNT = 6;
+  let journeyStep = 0;
+  let journeyTimer = null;
+
+  function showTab(tabId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('visible'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + tabId).classList.add('visible');
+    document.querySelector(`.nav-btn[data-tab="${tabId}"]`).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (tabId === 'home') {
+      startJourney();
+    } else {
+      stopJourney();
+    }
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => showTab(btn.dataset.tab));
+  });
+
+  document.querySelectorAll('.role-card').forEach(card => {
+    card.addEventListener('click', () => showTab(card.dataset.goto));
+  });
+
+  // ── JOURNEY ANIMATION ──
+  function updateJourney(step) {
+    for (let i = 0; i < JOURNEY_COUNT; i++) {
+      const dot = document.getElementById('jdot-' + i);
+      const lbl = document.getElementById('jlabel-' + i);
+      if (!dot) continue;
+      dot.classList.toggle('active', i === step);
+      lbl.classList.toggle('active', i === step);
+    }
+  }
+
+  function startJourney() {
+    stopJourney();
+    journeyTimer = setInterval(() => {
+      journeyStep = (journeyStep + 1) % JOURNEY_COUNT;
+      updateJourney(journeyStep);
+    }, 1200);
+  }
+
+  function stopJourney() {
+    if (journeyTimer) { clearInterval(journeyTimer); journeyTimer = null; }
+  }
+
+  startJourney();
+
+  // ── STEP CARDS ──
+  document.querySelectorAll('.step-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const isOpen = card.classList.contains('open');
+      const color = card.dataset.color || '#2d6a4f';
+      const body = card.querySelector('.step-body');
+      const header = card.querySelector('.step-header');
+      const iconWrap = card.querySelector('.step-icon-wrap');
+      const emoji = card.querySelector('.step-emoji');
+      const num = card.querySelector('.step-num');
+      const chevron = card.querySelector('.step-chevron');
+
+      if (isOpen) {
+        card.classList.remove('open');
+        card.style.border = '1.5px solid var(--border)';
+        card.style.boxShadow = '0 2px 8px rgba(0,0,0,0.05)';
+        body.classList.remove('open');
+        iconWrap.classList.remove('open');
+        iconWrap.style.background = '#f3f7f4';
+        emoji.style.display = '';
+        if (num) num.style.display = 'none';
+        chevron.classList.remove('open');
+        chevron.style.color = '#bbb';
+      } else {
+        card.classList.add('open');
+        card.style.border = `1.5px solid ${color}`;
+        card.style.boxShadow = `0 8px 32px ${color}22`;
+        body.classList.add('open');
+        iconWrap.classList.add('open');
+        iconWrap.style.background = color;
+        emoji.style.display = 'none';
+        if (num) num.style.display = '';
+        chevron.classList.add('open');
+        chevron.style.color = color;
+      }
+    });
+  });
+
+  // ── COPY PASSKEY ──
+  function copyCode(id, btn) {
+    const text = document.getElementById(id).textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✓ Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
